@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kemet • Virtual Tour</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* يجب إضافة هذه التعديلات في ملف styles.css لتنفيذ التصميم المطلوب */
+        .modalImg {
+            position: relative;
+        }
+        #closeModalTop {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#D4A32A">
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="tzgOv6H2IOY.mp3" type="audio/mpeg">
+    </audio>
+
+    <section id="splash" class="screen active full">
+        <div class="splash-inner">
+            <svg viewBox="0 0 800 140" class="kemetLogo" aria-hidden="true">
+                <defs>
+                    <linearGradient id="goldGrad" x1="0" x2="1">
+                        <stop offset="0" stop-color="#ffd66b"/>
+                        <stop offset="1" stop-color="#d4a32a"/>
+                    </linearGradient>
+                    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="8" result="blur"/>
+                        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                </defs>
+                <text x="50%" y="70" text-anchor="middle" class="logoText">Kemet</text>
+                <g class="hieroglyphs">
+                    <circle cx="60" cy="22" r="6" fill="url(#goldGrad)" opacity="0.12"/>
+                    <rect x="730" y="18" width="10" height="20" rx="3" fill="url(#goldGrad)" opacity="0.12"/>
+                </g>
+            </svg>
+
+            <p class="splash-sub">A Royal Egyptian Experience</p>
+
+            <div class="splash-actions">
+                <button id="toSettings" class="primary">Start</button>
+                <button id="splashMute" class="ghost">🔊</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="settings" class="screen full">
+        <div class="panel">
+            <h2 data-i18="setup_title">اختر إعدادات التطبيق</h2>
+
+            <label data-i18="language_label">اللغة / Language</label>
+            <div class="selectRow">
+                <select id="langSelect">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                </select>
+            </div>
+
+            <label data-i18="theme_label">المظهر / Theme</label>
+            <div class="selectRow">
+                <select id="themeSelect">
+                    <option value="dark">Dark • أسود & ذهبي</option>
+                    <option value="light">Light • رملي & بيج</option>
+                </select>
+            </div>
+
+            <div class="row gap">
+                <button id="saveSettings" class="primary" data-i18="save_btn">حفظ & متابعة</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="login" class="screen full">
+        <div class="loginWrap card glass">
+            <div class="videoLayer">
+                <video id="loginBgVideo" autoplay muted loop playsinline>
+                    <source src="egypt_bg.mp4.mp4" type="video/mp4">
+                </video>
+                <div class="goldOverlay"></div>
+            </div>
+
+            <div class="form">
+                <h2 data-i18="login_title">تسجيل الدخول</h2>
+
+                <input id="email" type="email" placeholder="Email" autocomplete="username" />
+                <div class="passRow">
+                    <input id="password" type="password" placeholder="Password" autocomplete="current-password" />
+                    <button id="togglePass" class="icon">👁️</button>
+                </div>
+
+                <div class="row gap">
+                    <button id="loginBtn" class="primary">Login</button>
+                    <button id="guestBtn" class="ghost">Guest</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="choose" class="screen full">
+        <div class="panel large">
+            <h2 data-i18="choose_section">اختر القسم الذي تود استكشافه</h2>
+
+            <div class="bigCards">
+                <article class="bigCard" id="heritageCard">
+                    <div class="imgWrap"><img src="images (1).jfif" alt="heritage"></div>
+                    <h3 data-i18="culture_title">الثقافة & التراث</h3>
+                </article>
+
+                <article class="bigCard" id="tourismCard">
+                    <div class="imgWrap"><img src="images.jfif" alt="tourism"></div>
+                    <h3 data-i18="tourism_title">المعالم السياحية</h3>
+                </article>
+            </div>
+        </div>
+    </section>
+    
+    <section id="heritage-categories" class="screen full">
+        <div class="panel large">
+            <h2 data-i18="heritage_choose_category">اختر فئة التراث</h2>
+            
+            <div id="heritageCategoriesGrid" class="cardsGrid">
+            </div>
+
+            <div class="row gap">
+                <button id="backToChoose" class="ghost back-button" data-i18="back_btn">العودة</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="heritageDashboard" class="screen full">
+        <header class="topbar">
+            <div class="titleBlock">
+                <h1 id="heritageTitle">Kemet</h1>
+                <p id="heritageSubTitle" data-i18="sub_heritage_cat"></p>
+            </div>
+            <div class="tools">
+                <button id="musicToggleHeritage" class="icon">🔊</button>
+                <button id="themeToggleHeritage" class="icon">🌓</button>
+                <button id="logoutHeritage" class="icon">⎋</button>
+            </div>
+        </header>
+
+        <div class="searchArea">
+            <input id="heritageSearchInput" data-i18="search_placeholder" placeholder="ابحث في التراث..." />
+        </div>
+
+        <main id="heritageCardsContainer" class="cardsGrid" aria-live="polite"></main>
+        
+        <div class="row gap">
+            <button id="backToCategories" class="ghost back-button" data-i18="back_btn">العودة</button>
+        </div>
+    </section>
+
+
+    <section id="dashboard" class="screen full">
+        <header class="topbar">
+            <div class="titleBlock">
+                <h1 id="appTitle">Kemet</h1>
+                <p id="subTitle" data-i18="sub_welcome">Explore Egypt's treasures</p>
+            </div>
+            <div class="tools">
+                <button id="musicToggle" class="icon">🔊</button>
+                <button id="themeToggle" class="icon">🌓</button>
+                <button id="logout" class="icon">⎋</button>
+            </div>
+        </header>
+
+        <div class="searchArea">
+            <input id="searchInput" data-i18="search_placeholder" placeholder="ابحث عن معلم..." />
+        </div>
+
+        <main id="cardsContainer" class="cardsGrid" aria-live="polite"></main>
+        
+        <div class="row gap">
+            <button id="backToChooseFromTourism" class="ghost back-button" data-i18="back_btn">العودة</button>
+        </div>
+    </section>
+
+    <div id="landmarkModal" class="modal" aria-hidden="true">
+        <div class="modalCard card glass">
+            <div id="modalImg" class="modalImg">
+                <button id="closeModal" class="close" title="إغلاق">×</button>
+            </div>
+            
+            <h2 id="modalTitle"></h2>
+            
+            <p><strong data-i18="type_label">Type:</strong> <span id="modalType"></span></p>
+            <p><strong data-i18="category_label">Category:</strong> <span id="modalCategory"></span></p>
+            
+            <p><strong data-i18="history_label">History:</strong> <span id="modalHistory"></span></p>
+            <p><strong data-i18="activities_label">Activities:</strong> <span id="modalActivities"></span></p>
+            <p><strong data-i18="restaurants_label">Restaurants:</strong> <span id="modalRestaurants"></span></p>
+            
+            <p><strong data-i18="ticket_label">Ticket:</strong> <span id="modalTickets"></span></p>
+            
+            <p><strong data-i18="hours_label">Hours:</strong> <span id="modalHours"></span></p>
+
+            <div class="row gap">
+                <button id="open360" class="primary">Open Photo</button> 
+                <button id="closeModalBottom" class="ghost" data-i18="close_btn">إغلاق</button>
+            </div>
+        </div>
+    </div>
+<script src="script.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/serviceworker.js')
+        .then(reg => console.log('Service Worker: Registered'))
+        .catch(err => console.log(`Service Worker: Error: ${err}`));
+    });
+  }
+</script>
+</body>
+</html>
+</body>
+</html>
+

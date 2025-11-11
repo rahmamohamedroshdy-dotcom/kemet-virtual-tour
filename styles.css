@@ -1,0 +1,218 @@
+/* ====== Variables ====== */
+:root{
+  --gold:#d4a32a;
+  --gold-soft:#f6e27a;
+  --dark-bg:#050505;
+  --sand:#efe2c6;
+  --beige:#f5ecd8;
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(0,0,0,0.45);
+  --accent:#00d4d0;
+  --radius:18px;
+  --maxWidth:420px;
+  --shadow: 0 8px 30px rgba(0,0,0,0.35);
+  font-size:16px;
+
+  /* متغيرات الألوان للمظهر الفاتح (الرملي) */
+  --light-text-color: #222; /* أسود للخطوط في الوضع الفاتح */
+  --light-ghost-border: rgba(0,0,0,0.2);
+  --light-ghost-text: #3a2b12; /* لون داكن قريب من الأسود والأصفر الغامق */
+  --light-primary-bg: linear-gradient(90deg, #d4a32a, #b08a1f); /* أصفر غامق */
+  --light-primary-text: #fff; /* أبيض لأزرار الـ Primary */
+}
+
+/* ====== Base ====== */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:"Cairo", system-ui, sans-serif; -webkit-font-smoothing:antialiased}
+body{display:flex;align-items:stretch;justify-content:center;background:linear-gradient(180deg,var(--beige),#f2e6c8);color:#222}
+.full{width:100%;max-width:var(--maxWidth);min-height:100vh;padding:20px}
+
+/* hide scrollbars on mobile like app */
+body::-webkit-scrollbar{display:none}
+
+/* screen cards */
+.screen{display:none}
+.screen.active{display:block}
+
+/* panel */
+.panel{background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.card{border-radius:18px;padding:12px;position:relative;overflow:hidden}
+
+/* GLASS EFFECT */
+.glass{background:var(--glass);backdrop-filter: blur(8px);border:1px solid rgba(255,255,255,0.06)}
+
+/* === Splash === */
+.splash-inner{display:flex;flex-direction:column;align-items:center;gap:12px;justify-content:center;height:75vh}
+.kemetLogo{width:260px;height:80px}
+.logoText{font-size:52px;fill:url(#goldGrad);font-weight:800;letter-spacing:6px;filter:url(#glow);transform-origin:center;animation:logoPulse 2.6s infinite}
+@keyframes logoPulse{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.02)}100%{transform:translateY(0) scale(1)}}
+.splash-sub{opacity:0.9;color:#b08a1f}
+button.primary{background:linear-gradient(90deg,var(--gold-soft),var(--gold));border:none;padding:12px 16px;border-radius:12px;font-weight:700;box-shadow:0 6px 18px rgba(212,163,42,0.18); color: #222;} /* تم تحديد لون النص للـ primary في الوضع الافتراضي/الفاتح */
+.splash-actions{display:flex;gap:10px;margin-top:6px}
+button.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:10px;border-radius:12px}
+
+/* ====== تعديل زر العودة (ghost/back-button) بناءً على الوضع ====== */
+
+/* وضع Dark: النص ذهبي، الحدود ذهبية خفيفة */
+body.dark .ghost.back-button {
+    color: var(--gold-soft);
+    border-color: rgba(212, 163, 42, 0.3);
+}
+
+/* وضع Light/Default: النص أسود، الحدود أصفر غامق (كما طُلبت) */
+body.light .ghost.back-button, button.ghost.back-button { /* button.ghost.back-button يطبق على الوضع الافتراضي */
+    color: var(--light-ghost-text); /* لون داكن قريب من الأسود */
+    border-color: #d4a32a; /* حدود صفراء غامقة */
+}
+
+/* === SETTINGS */
+.selectRow{margin:8px 0}
+select{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:transparent;font-size:15px}
+.row.gap{display:flex;gap:10px;justify-content:center}
+
+/* === LOGIN */
+.loginWrap{height:78vh;display:flex;align-items:center;justify-content:center;padding:10px}
+.videoLayer{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:16px}
+.videoLayer video{width:100%;height:100%;object-fit:cover;opacity:0.5}
+.videoLayer .goldOverlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(212,163,42,0.04), rgba(0,0,0,0.18))}
+.form{position:relative;z-index:2;padding:14px;width:100%}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);margin:8px 0;background:transparent;color:inherit;font-size:15px}
+.passRow{display:flex;gap:8px;align-items:center}
+.passRow input{flex:1}
+.icon{background:transparent;border:0;cursor:pointer;padding:8px}
+
+/* === CHOOSE SECTION (big cards) */
+.bigCards{display:grid;grid-template-columns:1fr;gap:14px;margin-top:10px}
+.bigCard{border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,0.12);transform-origin:center;transition:transform .35s, box-shadow .35s}
+.bigCard .imgWrap img{width:100%;height:220px;object-fit:cover;display:block}
+.bigCard h3{text-align:right;padding:12px;background:linear-gradient(180deg, rgba(0,0,0,0.02), transparent);margin:0;font-size:18px}
+.bigCard:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,0.2)}
+
+/* === DASHBOARD */
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.titleBlock h1{margin:0;font-size:20px}
+.tools{display:flex;gap:8px}
+.searchArea{margin:10px 0}
+.searchArea input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,0.06)}
+.cardsGrid{display:grid;grid-template-columns:1fr;gap:12px;padding-bottom:90px}
+.cardItem{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,0.08)}
+.cardItem img{width:120px;height:90px;object-fit:cover;border-radius:8px}
+.cardItem h4{margin:0;font-size:16px}
+.cardItem p{margin:4px 0 0;color:rgba(255,255,255,0.8);font-size:13px}
+
+/* === MODAL */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px)}
+.modal.active{display:flex}
+.modalCard{width:92%;max-width:520px;padding:14px;border-radius:12px}
+.modalImg{height:180px;background-size:cover;background-position:center;border-radius:8px;margin-bottom:12px}
+.close{position:absolute;top:10px;left:12px;background:transparent;border:0;font-size:22px}
+
+/* === THEMES: DARK */
+body.dark{background:linear-gradient(180deg,#060606,#0b0b0b);color:var(--gold-soft)}
+body.dark .panel, body.dark .card{background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.35))}
+body.dark input, body.dark select{border:1px solid rgba(255,255,255,0.06);color:var(--gold-soft)}
+body.dark .cardItem p{color:rgba(255,255,255,0.8);} /* التأكد من وضوح نص الكروت في الداكن */
+body.dark .searchArea input{color:var(--gold-soft); border:1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2);}
+body.dark .primary{color: #222;} /* لون نص زرار Primary في الوضع الداكن */
+
+/* === THEMES: LIGHT (رملي) */
+body.light{background:linear-gradient(180deg,var(--beige),#efe0b8);color:var(--light-text-color)} /* تم تحديد اللون الأساسي للخط */
+body.light .panel, body.light .card{background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.95))}
+body.light input, body.light select{border:1px solid rgba(0,0,0,0.06);color:var(--light-text-color)}
+body.light .cardItem p{color:#7a6a4f;} /* لون نص الكروت في الوضع الفاتح */
+body.light .searchArea input{color:var(--light-text-color); border:1px solid rgba(0,0,0,0.1); background: rgba(255,255,255,0.8);}
+body.light .primary{background:var(--light-primary-bg); color: var(--light-primary-text);} /* لون نص وزرار Primary في الوضع الفاتح */
+
+
+/* small screens adjust */
+@media (max-width:420px){
+  .logoText{font-size:42px}
+  .bigCard .imgWrap img{height:180px}
+  .cardItem img{width:100px;height:70px}
+}
+#heritageDashboard {
+  padding: 20px;
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.pageTitle {
+  font-size: 28px;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.heritageCards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.heritageCard {
+  width: 90%;
+  max-width: 400px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  overflow: hidden;
+  transition: transform 0.4s, box-shadow 0.4s;
+  cursor: pointer;
+  animation: popIn 0.8s ease;
+}
+
+.heritageCard img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.heritageCard h3 {
+  color: var(--accent);
+  margin: 10px 0;
+}
+
+.heritageCard p {
+  padding: 0 15px 15px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.heritageCard:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(255,215,0,0.3);
+}
+
+/* أنيميشن */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes popIn {
+  from {opacity: 0; transform: scale(0.8);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+
+body.dark {
+  --accent: gold;
+  --card-bg: rgba(20,20,20,0.95);
+  --text: #eee;
+  --text-secondary: #aaa;
+  background-color: #000;
+}
+
+body.light {
+  --accent: #a67c39;
+  --card-bg: #f6efe2;
+  --text: #3b2e1a;
+  --text-secondary: #7a6a4f;
+  background-color: #fff8e6;
+}
